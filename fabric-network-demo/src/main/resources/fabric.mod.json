@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "networking_demo",
+  "version": "${version}",
+  "name": "Networking Demo",
+  "description": "A small Fabric custom-payload round trip for learning client-server networking.",
+  "authors": ["Leon Luef"],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "at.spengergasse.hif.networkdemo.NetworkingDemo"
+    ],
+    "client": [
+      "at.spengergasse.hif.networkdemo.client.NetworkingDemoClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
