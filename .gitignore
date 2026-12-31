@@ -52,3 +52,6 @@ desktop.ini
 
 # Secrets
 .env
+
+# The Gradle wrapper is required to build the Fabric example
+!fabric-network-demo/gradle/wrapper/gradle-wrapper.jar
