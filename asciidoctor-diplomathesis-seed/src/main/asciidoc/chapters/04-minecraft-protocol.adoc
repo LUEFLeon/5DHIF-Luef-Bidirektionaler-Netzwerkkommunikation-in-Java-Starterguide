@@ -1,0 +1,40 @@
+=== How Minecraft Java Edition communicates
+
+==== Connection states
+
+Minecraft is stateful: packet identifiers depend on the current state. The initial *handshake* selects the next state:
+
+* *Status*: check whether the server is available and retrieve the server-list description.
+* *Login*: begin the process of joining the server.
+
+After login, the *play* state exchanges packets for actions, world data, entities, and chat. Packet formats and state transitions are documented in the protocol reference <<mcprotocol>>.
+
+The Netty example supports only status. It closes login handshakes because it does not implement authentication or login.
+
+
+==== Packet framing and VarInts
+
+A Minecraft packet on the wire is framed approximately as:
+
+[source,text]
+----
+Packet Length (VarInt) | Packet ID (VarInt) | Packet Data
+----
+
+The length counts the encoded packet ID and packet data; it does not count the length field itself. A *VarInt* uses one to five bytes for a 32-bit integer. Each contributes seven data bits; the high bit signals continuation.
+
+For example, `1` is `01`; `300` is `AC 02`. A decoder must stop after five bytes. If a continuation byte is missing, wait for more data rather than parsing a partial packet.
+
+==== Server-list status exchange
+
+[cols="1,1,3", options="header"]
+|===
+|State | Packet | Purpose
+|Handshake | Handshake (`0x00`) | Select status state; includes protocol version, host, port, and next state
+|Status | Status Request (`0x00`) | Ask for status metadata; request has no additional fields
+|Status | Status Response (`0x00`) | Return JSON with version, players, and description
+|Status | Ping (`0x01`) | Send an eight-byte timestamp
+|Status | Pong (`0x01`) | Echo the timestamp to measure round-trip time
+|===
+
+Packet IDs depend on state. The response JSON is a protocol string: a VarInt byte length followed by UTF-8 bytes. The sample server advertises version `1.21.4`, protocol `769`; use the protocol reference when updating these values <<mcstatus>>.

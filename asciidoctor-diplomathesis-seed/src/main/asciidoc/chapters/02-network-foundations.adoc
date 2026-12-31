@@ -1,0 +1,23 @@
+=== Network foundations
+
+==== IP addresses, ports, and TCP
+
+IP addresses identify network interfaces; *ports* identify application endpoints. A server listens on an address and port, and a client connects. Minecraft Java Edition uses TCP port 25565 by default.
+
+Minecraft Java Edition uses TCP. TCP provides a reliable, ordered byte stream, but does *not* preserve message boundaries. A 20-byte write may arrive in pieces or together with the next write. See the TCP specification <<rfc9293>>.
+
+UDP instead sends independent datagrams without TCP's delivery and ordering guarantees. Games may use UDP when they can handle loss; Minecraft Java Edition's standard protocol uses TCP.
+
+==== A stream is not a packet
+
+The receiver might read `01 02 03 04 05` at once, or receive it over several reads. One `read()` is not one `write()`. Applications add *framing* to find message boundaries, for example fixed-size messages, delimiters such as newline, or length prefixes.
+
+Minecraft uses length-prefixed packets. The receiver decodes the length, waits for that many bytes, and then parses the packet. It must reject unreasonable lengths to limit memory use.
+
+==== Packet layers
+
+. *Transport*: TCP carries an ordered stream.
+. *Framing*: a length prefix separates packets.
+. *Contents*: an identifier and fields describe a message.
+
+An application packet is not a TCP segment: one packet may span segments, or a segment may contain multiple packets.

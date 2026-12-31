@@ -1,0 +1,31 @@
+== What does bidirectional communication mean?
+
+Network communication is an exchange of data between programs. A *client* uses a service; a *server* listens for clients and provides it. In a game, the client displays the world and sends player actions, while the server validates them and sends authoritative world state back.
+
+*Bidirectional* means both endpoints can send data during the same connection. Each side may read and write independently; this does not mean the connection is automatically secure.
+
+[plantuml, communication, svg]
+----
+@startuml
+participant "Minecraft client" as C
+participant "Minecraft server" as S
+C -> S: connect
+C -> S: handshake and request
+S --> C: response
+C -> S: player input
+S --> C: world update
+@enduml
+----
+
+The arrows show direction, not timing or packet format. A protocol defines message types, field encodings, ordering, and error behavior so both endpoints interpret bytes the same way.
+
+=== Why use a starter example?
+
+A complete Minecraft server handles authentication, simulation, persistence, and many packet types. Reimplementing it would hide the networking fundamentals. This guide demonstrates a real but smaller *server-list status exchange*:
+
+. A client opens a TCP connection.
+. The client identifies the protocol state it wants to enter.
+. It requests status; the example replies with version and player-count metadata.
+. It may send a ping; the example returns the same timestamp as a pong.
+
+This is not a playable Minecraft server. Other examples in this guide show how the same fundamentals extend to chat and in-game mod features.

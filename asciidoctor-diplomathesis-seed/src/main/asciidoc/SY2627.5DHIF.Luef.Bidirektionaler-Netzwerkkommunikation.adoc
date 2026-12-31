@@ -1,97 +1,55 @@
-= Technical Paper - Starterguide SY2627.5DHIF.Luef.Bidirektionaler-Netzwerkkommunikation
-Leon Luef
-v1.1, 2026-12-30
-
+= Bidirectional Network Communication in Java
 :doctype: book
+:author: Leon Luef
+:revnumber: 1.5
+:revdate: 2026-12-31
 :pdf-theme: spengergasse
 :toc:
-:toc-title: Table of content
-:toclevels: 3
+:toc-title: Table of Contents
+:toclevels: 2
+:source-highlighter: coderay
+:icons: font
+:experimental:
 
-:blankline: pass:[ +]
-
-[pagebreak]
-
-
-*Schuljahr 2026/27*
-
-.Abgabevermerk
-[cols="50,50", options="header"]
-|===
-|Datum:
-|übernommen von:
-
-|{blankline}
- {blankline}
-|{blankline}
- {blankline}
-|===
-
-[%always]
-<<<
-
-[pagebreak]
-
-[abstract]
 == Abstract
 
-Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+This starter guide introduces bidirectional communication in Java and shows how Minecraft Java Edition uses it. It compares raw Java sockets, Netty, and Fabric custom payloads, with examples that readers can run. 
 
-Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
+The Netty sample answers a Minecraft server-list status request.
+The socket sample is a small chat
+The Fabric mod sends a client request and displays the server's reply. 
+The examples demonstrate different layers of networking and are intentionally not production servers.
 
-Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.
+=== Link to Repo
 
-<<<
-
-include::chapters/SampleChapterGrüneis.adoc[]
-
-<<<
-
-include::chapters/SampleChapterUnger.adoc[]
-
-<<<
-
-[glossary]
-== Glossary
-
-software:: invisible
-hardware:: accessible
-
-<<<
-
-[bibliography]
-== References
-
-- [[[pp]]] Andy Hunt & Dave Thomas. The Pragmatic Programmer:
-  From Journeyman to Master. Addison-Wesley. 1999.
-
-<<<
-
-[index]
-== Index
-
-<<<
-
-[appendix]
-== Appendix
-
-:appendix-caption: Appendix
-:sectnums:
-
-=== The schema behind the data
-
-[source,json]
+[source,text]
 ----
-{
-  "bla": "bla"
-}
+https://github.com/LUEFLeon/5DHIF-Luef-Bidirektionaler-Netzwerkkommunikation-in-Java-Starterguide.git
 ----
+At the moment of handin set to private visibility. 
 
-[source,java]
-----
-public class HelloWorld {
+=== AI Disclaimer
+Generative AI tools assisted with planning, drafting, and implementing parts of the examples. I reviewed and revised the material and tested the examples described here. There might still be (of course) mistakes and I am not sure if the scope of the project is satisfactory.
 
-  public static void main(String[] args) {
-  }
-}
-----
+== Starter Guide
+
+include::chapters/01-communication.adoc[]
+
+include::chapters/02-network-foundations.adoc[]
+
+include::chapters/03-java-sockets-and-netty.adoc[]
+
+include::chapters/04-minecraft-protocol.adoc[]
+
+include::chapters/05-netty-status-server.adoc[]
+
+include::chapters/06-run-minecraft-status.adoc[]
+
+include::chapters/07-three-learning-paths.adoc[]
+
+include::chapters/08-reliability-and-testing.adoc[]
+
+include::chapters/09-explore-further-topics.adoc[]
+
+include::chapters/10-glossary-and-references.adoc[]
+

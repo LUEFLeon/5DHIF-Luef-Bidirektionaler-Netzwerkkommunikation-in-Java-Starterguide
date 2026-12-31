@@ -1,0 +1,65 @@
+=== Three ways to learn game networking
+
+The paths below are alternatives at different layers. 
+
+- Path A teaches sockets and an application-owned protocol
+
+- Path B implements part of Minecraft's protocol
+
+- Path C uses Fabric's API inside the Minecraft client/server. 
+
+==== Path A: Java sockets chat
+
+The `java-sockets-chat/` project uses `ServerSocket` and `Socket` directly. Start the server in one terminal:
+
+[source,shell]
+----
+mvn compile exec:java "-Dexec.mainClass=at.spengergasse.hif.sockets.SocketChatServer"
+----
+
+Start a client in each of two other terminals with the same Maven command and `SocketChatClient` as the main class. 
+[source,shell]
+----
+mvn compile exec:java "-Dexec.mainClass=at.spengergasse.hif.sockets.SocketChatClient" 
+----
+
+
+Type a name first, then chat messages. The server broadcasts each message to both clients, which print sent/received events. This makes the two directions visible without implementing Minecraft's binary protocol.
+
+The chat uses newline delimiters. The server limits line lengths and rejects oversized input. It binds to loopback only. A next exercise is to send movement input and have a server validate and broadcast authoritative positions.
+
+Example Serverchat Terminal:
+[source,shell]
+----
+Sockets chat listening on 127.0.0.1:25566
+[SERVER][CONNECT] name=MIQ remote=/127.0.0.1:59917
+[SERVER][SEND] broadcast clients=1 message=[SERVER] MIQ joined the chat.
+[SERVER][CONNECT] name=TestUser remote=/127.0.0.1:55155
+[SERVER][SEND] broadcast clients=2 message=[SERVER] TestUser joined the chat.
+[SERVER][RECV] TestUser: Hello
+[SERVER][SEND] broadcast clients=2 message=TestUser: Hello
+[SERVER][ERROR] Message too long; disconnecting.        #Message of Client MIQ was to long
+[SERVER][RECV] TestUser: This works now
+[SERVER][SEND] broadcast clients=1 message=TestUser: This works now
+[SERVER][CONNECT] name=TestUser2 remote=/127.0.0.1:60212
+[SERVER][SEND] broadcast clients=2 message=[SERVER] TestUser2 joined the chat.
+[SERVER][RECV] TestUser2: TestMessage
+[SERVER][SEND] broadcast clients=2 message=TestUser2: TestMessage
+----
+
+
+==== Path B: Netty and Minecraft status
+
+The status server in chapters 5 and 6 uses Netty to answer a genuine Minecraft Java Edition status request. It is the most protocol-focused path here: the code parses Minecraft framing and status packets, but does not support joining or gameplay.
+
+==== Path C: Fabric custom payload
+
+The `fabric-network-demo/` project uses Fabric API in Minecraft 1.21.11 (Java 21 or newer). It demonstrates a client/server round trip without implementing raw TCP or Minecraft's packet framing.
+
+A *custom payload* is mod-defined application data carried inside Minecraft's established play connection. In this example, type `/networkdemo ping` in a world. The client creates a short `DemoRequestPayload`, and Fabric encodes and sends it to the server. The server receives it, validates the message length, and sends a `DemoReplyPayload` back. The client receives the reply and displays it in chat. Both sides log the sent and received payload.
+
+Singleplayer still has an integrated logical server, so the request and reply use the same client/server boundary. For a dedicated server, the mod must be installed on both client and server. See `fabric-network-demo/README.md` for build and run steps.
+
+image::../images/Fabric-demo-messages.png[]
+
+The distinction is important: Fabric hides the transport and low-level packet framing, while paths A and B make more of those details visible. Fabric is suited to adding a feature to Minecraft; sockets are suited to learning a small protocol; Netty is suited here to inspecting a real Minecraft packet exchange.

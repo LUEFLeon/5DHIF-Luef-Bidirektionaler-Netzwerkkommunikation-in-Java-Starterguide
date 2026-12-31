@@ -1,0 +1,44 @@
+=== Test the status server in Minecraft
+
+==== Requirements and startup
+
+Use the Minecraft Java Edition 1.21.4 client for the status server's advertised version. From the `minecraft-status-server/` directory, start it:
+
+[source,shell]
+----
+mvn compile exec:java
+----
+
+The server listens on `127.0.0.1:25565`. If the port is occupied, stop the other local server.
+
+==== Add the local server
+
+1. Start Minecraft Java Edition 1.21.4 in the Minecraft Launcher <<minecraftsetup>>.
+2. From the main menu, choose *Multiplayer*.
+
+image::../images/06-status-images/PRESSMultiplayer.png[Multiplayer button]
+
+3. Choose *Add Server*.
+
+image::../images/06-status-images/ADDServer.png[Add Server button]
+
+4. Enter a name, and enter `localhost` as the server address.
+
+image::../images/06-status-images/EDITServerInfo.png[Server address field]
+
+5. Save the entry or choose *Done*. Refresh the multiplayer list.
+
+The sample server should show its description, player count, and latency:
+
+image::../images/06-status-images/ReceivedServerMetaData.png[Received server metadata]
+
+Joining is not supported since it only reports status.
+
+==== Observe and troubleshoot
+
+Compare the server terminal output with the packet table in chapter 4. A local packet capture can reveal frame lengths, packet IDs, and JSON. Capture only this loopback experiment; do not capture or share unrelated traffic.
+
+* *Connection refused*: check that the server process is running.
+* *Invalid response*: verify that the frame length includes packet ID.
+* *Cannot join*: expected; login is unsupported.
+* *Incompatible version*: use a client matching the advertised protocol.

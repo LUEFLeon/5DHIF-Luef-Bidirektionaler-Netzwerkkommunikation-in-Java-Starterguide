@@ -1,0 +1,34 @@
+=== Java sockets and Netty
+
+==== The standard Java socket API
+
+Java's `java.net.Socket` represents a connected TCP endpoint. Its input and output streams receive and send bytes. `ServerSocket` listens for connections and returns a `Socket` for each accepted client <<javasocket>> <<javaserversocket>>.
+
+[source,java]
+----
+try (ServerSocket server = new ServerSocket(25565);
+     Socket client = server.accept()) {
+    InputStream input = client.getInputStream();
+    OutputStream output = client.getOutputStream();
+    // Read and write a protocol defined by your application.
+}
+----
+
+This accepts one client and exits. A real server must handle multiple connections, blocking reads, timeouts, framing, malformed input, and shutdown. A thread per connection is simple but costly at high connection counts.
+
+==== What Netty adds
+
+Netty is an asynchronous, event-driven Java framework. Its event loops, channels, handlers, and codecs let an application configure a pipeline for inbound decoding and outbound encoding <<nettyguide>>.
+
+Netty does not implement Minecraft's protocol: the application still handles packet formats, states, and validation. In this guide, it manages connections and stream delivery while custom handlers implement framing and status packets.
+
+[cols="1,2,2", options="header"]
+|===
+|Concern | Java sockets | Netty
+|Connections | Explicit accept loop and per-client work | Channels and event loops
+|Reading | Blocking stream reads are common | Events deliver available buffers
+|Framing | Implement parsing and buffering | Compose decoder/encoder handlers
+|Best first use | Learn raw streams and a small protocol | Manage many connections or build a pipeline
+|===
+
+Sockets make a first chat application transparent. Netty's pipeline is useful for the Minecraft protocol example and larger concurrent servers. In either case, understand the protocol being implemented.

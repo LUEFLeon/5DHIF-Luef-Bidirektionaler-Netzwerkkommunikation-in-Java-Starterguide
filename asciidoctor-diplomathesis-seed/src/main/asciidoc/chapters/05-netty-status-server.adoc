@@ -1,0 +1,69 @@
+=== The Netty status server
+
+==== What the sample does
+
+The separate `minecraft-status-server/` project binds to `127.0.0.1:25565`, so only local clients can connect. Its main classes are:
+
+* `MinecraftStatusServer` creates the Netty server and installs the pipeline.
+* `VarIntFrameDecoder` waits for complete length-prefixed packets.
+* `VarIntFrameEncoder` adds a length prefix to outgoing packets.
+* `StatusHandler` parses the handshake and status packets, then builds responses.
+
+The sample is intentionally limited to status. It has no authentication, login, gameplay, compression, or encryption.
+
+==== Pipeline and framing
+
+The server bootstrap creates a listener and a pipeline for each client. The decoder produces complete packet bodies. The handler reads IDs and fields. On output, the encoder adds the frame length.
+
+[source,java]
+----
+pipeline.addLast(new VarIntFrameDecoder());
+pipeline.addLast(new VarIntFrameEncoder());
+pipeline.addLast(new StatusHandler());
+----
+
+Each connection has its own protocol state. If TCP has delivered only part of a packet, the decoder restores its reader position and waits. Once the frame is complete, it emits the body and can decode more buffered packets. It rejects malformed or oversized lengths.
+
+==== Reading the status response
+
+The response is a UTF-8 JSON protocol string:
+
+[source,json]
+----
+{
+  "version": { "name": "1.21.4", "protocol": 769 },
+  "players": { "max": 20, "online": 0 },
+  "description": { "text": "Java networking starter example" }
+}
+----
+
+The body contains a packet ID and encoded string; the frame encoder prepends its length. For ping, the server echoes the eight-byte timestamp as pong.
+
+==== Request and packet logging
+
+Run the server with `mvn compile exec:java`. On a local request, the terminal now prints connection and packet events. For example:
+
+[source,text]
+----
+[SERVER][CONNECT] remote=/127.0.0.1:...
+[SERVER][RECV] handshake protocol=769 host=localhost port=25565 nextState=status bytes=...
+[SERVER][RECV] status-request packet=0x00 bytes=00
+[SERVER][SEND] status-response version=1.21.4 protocol=769 jsonBytes=...
+[SERVER][RECV] ping timestamp=...
+[SERVER][SEND] pong timestamp=...
+----
+
+The hexadecimal bytes are useful for tracing frame contents; the named fields are easier to read. These logs are for learning and should not be treated as a production logging strategy.
+
+==== Automated protocol test
+
+From `minecraft-status-server/`, run:
+
+[source,shell]
+----
+mvn test
+----
+
+`StatusProtocolTest` uses Netty's in-memory `EmbeddedChannel` with the same decoder, encoder, and handler as the listener. It sends a framed handshake and status request, checks the response version and protocol, then sends a ping and verifies that the pong echoes its timestamp. The test prints sent and received bytes so the exchange can be inspected without launching Minecraft.
+
+This test checks packet behavior, not an actual operating-system TCP socket. The manual client test in the next chapter remains the end-to-end check.

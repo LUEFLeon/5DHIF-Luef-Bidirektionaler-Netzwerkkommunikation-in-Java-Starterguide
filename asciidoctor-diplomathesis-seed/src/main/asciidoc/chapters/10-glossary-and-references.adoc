@@ -1,0 +1,24 @@
+=== Glossary
+
+Client:: A program that uses a service.
+Server:: A program that listens for clients and provides a service.
+Socket:: An endpoint used to send or receive network data.
+TCP:: A reliable, ordered byte-stream transport protocol.
+Framing:: Rules that let a receiver determine message boundaries in a stream.
+Packet:: An application message, not necessarily a TCP segment.
+VarInt:: A variable-length integer encoding used by Minecraft Java Edition.
+Custom payload:: Mod-defined data encoded and sent through Minecraft's networking API.
+Protocol state:: The connection phase that determines valid packet meanings.
+Round-trip time:: Time for a request to reach a peer and its reply to return.
+
+[bibliography]
+=== References
+
+- [[[rfc9293]]] Internet Engineering Task Force. *Transmission Control Protocol (TCP).* RFC 9293, August 2022. https://www.rfc-editor.org/rfc/rfc9293
+- [[[javasocket]]] Oracle. *Class Socket (Java SE 21).* https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html
+- [[[javaserversocket]]] Oracle. *Class ServerSocket (Java SE 21).* https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html
+- [[[nettyguide]]] Netty Project. *User guide for 4.x.* https://netty.io/wiki/user-guide-for-4.x.html
+- [[[mcprotocol]]] Minecraft Wiki contributors. *Java Edition protocol.* Packet formats and connection states. https://minecraft.wiki/w/Java_Edition_protocol
+- [[[mcstatus]]] Minecraft Wiki contributors. *Java Edition protocol/Server List Ping.* Status response and ping exchange. https://minecraft.wiki/w/Java_Edition_protocol/Server_List_Ping
+- [[[minecraftsetup]]] Minecraft Help Center. *Change Game Versions for Minecraft: Java Edition.* https://help.minecraft.net/hc/en-us/articles/360034754852-Change-Game-Versions-for-Minecraft-Java-Edition
+- [[[fabricnetworking]]] FabricMC. *Networking.* Fabric Documentation. https://docs.fabricmc.net/develop/networking

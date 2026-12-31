@@ -1,0 +1,21 @@
+=== Reliability, validation, and testing
+
+==== Validate every message
+
+Network input is untrusted. Validate packet IDs, connection state, lengths, strings, and values; cap frame and string sizes. Reject malformed or out-of-order packets rather than guessing.
+
+TCP reliability does not make a client trustworthy. Production servers also need timeouts, rate limits, authentication where applicable, and resource cleanup. The Netty and socket examples bind to loopback and are not public services.
+
+==== Threading and lifecycle
+
+Keep Netty handlers quick; move expensive game work off the event loop using a controlled queue. Close the listener and event loops during shutdown, and remove per-connection state on disconnect.
+
+The socket chat uses a Java 21 virtual thread per accepted connection. This keeps the example readable while allowing multiple clients; its synchronized client registry supports broadcasts from these concurrent handlers.
+
+==== Versions and compatibility
+
+Minecraft packet formats evolve. The Netty example pins version 1.21.4/protocol 769. The Fabric example targets 1.21.11 and uses Fabric's supported custom-payload API. Keep each target version explicit; do not infer packet layouts from a different release.
+
+==== What is tested?
+
+The Netty JUnit test checks the status and ping/pong packet exchange in memory. The socket chat is verified by running two clients and observing the broadcast. The Fabric mod is built with Gradle and verified in a Minecraft client by issuing its demo command and checking both the chat reply and logs. These checks cover different layers: a protocol unit/integration boundary, a live socket exchange, and a mod running in the game.

@@ -1,0 +1,10 @@
+=== How to explore the examples
+
+. Build a line-based chat server with `ServerSocket` and `Socket`. Notice how the newline delimiter marks message boundaries.
+. Start two clients and trace a message from client to server and back to each client.
+. Read the Netty frame decoder and trace a status request from incoming bytes to outgoing response. Run `mvn test` to see the encoded exchange.
+. Build the Fabric mod, enter a world, and issue `/networkdemo ping`. Follow its client-send, server-receive, server-send, client-receive logs.
+. Extend one example at a time: test framing limits, add a small message type, or validate movement on the server.
+. For a playable server or a larger mod, use an established Minecraft server/modding ecosystem rather than reimplementing login and the entire play protocol.
+
+The progression combines path A's clarity, path B's real protocol, and path C's integration with the game. Choose the next step based on whether the learning goal is raw sockets, Minecraft protocol internals, or mod features.
