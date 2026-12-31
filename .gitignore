@@ -22,3 +22,33 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Build output (Maven, Gradle, IntelliJ)
+target/
+build/
+out/
+*.class
+.gradle/
+
+# IDEs
+.idea/
+*.iml
+.vs/
+.vscode/
+
+# Minecraft / Fabric test runs (worlds, logs, settings)
+run/
+logs/
+*.log
+
+# AsciiDoc leftovers
+.asciidoctor/
+
+# Operating system junk
+.DS_Store
+__MACOSX/
+Thumbs.db
+desktop.ini
+
+# Secrets
+.env
